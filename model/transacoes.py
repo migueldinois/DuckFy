@@ -27,6 +27,7 @@ class Transacao:
 				SELECT
 					LOWER(t.tipo) AS tipo,
 					COALESCE(c.nome, 'Sem categoria') AS categoria,
+					COALESCE(c.emoji, '💸') AS emoji,
 					c.cor AS cor,
 					SUM(t.valor) AS total
 				FROM transacoes t
@@ -36,7 +37,7 @@ class Transacao:
 				WHERE t.id_usuario = %s
 					AND t.data_transacao >= %s AND t.data_transacao < %s
 					AND LOWER(t.tipo) IN ('receita', 'despesa')
-				GROUP BY LOWER(t.tipo), COALESCE(c.nome, 'Sem categoria'), c.cor
+				GROUP BY LOWER(t.tipo), COALESCE(c.nome, 'Sem categoria'), c.emoji, c.cor
 				ORDER BY total DESC
 				""",
 				(id_usuario, inicio_mes, inicio_proximo_mes)
@@ -50,7 +51,8 @@ class Transacao:
 					t.valor,
 					LOWER(t.tipo) AS tipo,
 					DATE_FORMAT(t.data_transacao, '%d/%m/%Y') AS data_transacao,
-					COALESCE(c.nome, 'Sem categoria') AS categoria
+					COALESCE(c.nome, 'Sem categoria') AS categoria,
+					COALESCE(c.emoji, '💸') AS emoji
 				FROM transacoes t
 				LEFT JOIN categorias c
 					ON c.id_categoria = t.id_categoria

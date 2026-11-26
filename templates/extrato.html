@@ -4,7 +4,7 @@
 {% block extra_css %} <link rel="stylesheet" href="/static/css/extrato.css">{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/extrato.css') }}?v=2.7">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/extrato.css') }}?v=2.8">
 {% endblock %}
 
 {% block content %}
@@ -117,7 +117,7 @@
                     <span class="date">{{ item.data_transacao }}</span>
                 </div>
                 <div class="description fw-bold">{{ item.descricao }}</div>
-                <small class="text-muted">{{ item.nome_categoria }} • {{ item.nome_conta }}</small>
+                <small class="text-muted"><span class="emoji-ios" aria-hidden="true">{{ item.emoji or '💸' }}</span> {{ item.nome_categoria }} • {{ item.nome_conta }}</small>
             </div>
 
 
@@ -149,5 +149,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{{ url_for('static', filename='js/emoji-ios.js') }}"></script>
+<script>carregarEmojisIOS('.extrato-shell .emoji-ios');</script>
 <script src="{{ url_for('static', filename='js/extrato.js') }}" defer></script>
 {% endblock %}

@@ -28,7 +28,7 @@
 
 .sequencia-header h1 {
     margin: 0 0 10px;
-    font-size: clamp(26px, 2.4vw, 36px);
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1px;
@@ -40,7 +40,7 @@
     gap: 8px;
     margin-bottom: 10px;
     color: var(--brand-secondary, #b093ff);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -48,7 +48,7 @@
 .sequencia-header p {
     margin: 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
 }
 
@@ -62,7 +62,7 @@
     border-radius: 0;
     background: transparent;
     color: #b093ff;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -103,7 +103,7 @@
     gap: 9px;
     margin-bottom: 24px;
     color: #b093ff;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: .5px;
 }
@@ -134,7 +134,7 @@
     border-radius: 0;
     background: transparent;
     color: var(--streak-color, #ffb347);
-    font-size: 46px;
+    font-size: 2.875rem;
     box-shadow: none;
 }
 
@@ -146,7 +146,7 @@
 
 .sequencia-numero strong {
     display: block;
-    font-size: clamp(46px, 4vw, 64px);
+    font-size: 3.5rem;
     font-weight: 850;
     line-height: 1;
     letter-spacing: -2px;
@@ -156,7 +156,7 @@
     display: block;
     margin-top: 10px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .sequencia-mensagem {
@@ -165,7 +165,7 @@
     border: 1px solid rgba(124, 77, 255, .14);
     border-radius: 16px;
     background: rgba(124, 77, 255, .07);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.8;
 }
 
@@ -173,7 +173,7 @@
     display: block;
     margin-bottom: 6px;
     color: var(--text-primary, #ffffff);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .sequencia-mensagem p {
@@ -206,12 +206,12 @@
 
 .resumo-item strong {
     overflow-wrap: anywhere;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .resumo-item small {
     color: var(--text-muted, #a0a0b5);
-    font-size: 11px;
+    font-size: 0.6875rem;
 }
 
 .resumo-icone {
@@ -224,7 +224,7 @@
     justify-content: center;
     border-radius: 0;
     background: transparent;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 .resumo-icone.xp {
@@ -269,19 +269,19 @@
     border-radius: 17px;
     background: rgba(255, 193, 7, .1);
     color: #ffc107;
-    font-size: 25px;
+    font-size: 1.5625rem;
 }
 
 .lateral-etiqueta {
     color: var(--accent-secondary, #58e4a0);
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 800;
     letter-spacing: .8px;
 }
 
 .sequencia-lateral h2 {
     margin: 8px 0 10px;
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: 750;
     line-height: 1.35;
 }
@@ -289,7 +289,7 @@
 .sequencia-lateral > p {
     margin: 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.75;
 }
 
@@ -302,7 +302,7 @@
     margin-top: auto;
     padding-top: 24px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .lateral-indicador span {
@@ -317,12 +317,12 @@
 
 .lateral-indicador strong {
     color: var(--text-primary, #fff);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .card-titulo {
     margin: 0 0 9px;
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 750;
     line-height: 1.4;
 }
@@ -330,7 +330,7 @@
 .card-descricao {
     margin: 0 0 24px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.7;
 }
 
@@ -349,7 +349,7 @@
     align-items: center;
     gap: 12px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
@@ -362,7 +362,7 @@
     border-radius: 14px;
     background: var(--bg-surface-2, #181826);
     color: var(--text-muted, #a0a0b5);
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 .semana-legenda {
@@ -372,7 +372,7 @@
     gap: 16px;
     margin-top: 24px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .semana-legenda span {
@@ -414,19 +414,19 @@
     flex-shrink: 0;
     margin-top: 2px;
     color: #00e676;
-    font-size: 22px;
+    font-size: 1.375rem;
 }
 
 .sequencia-dica strong {
     display: block;
     margin-bottom: 7px;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .sequencia-dica p {
     margin: 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.8;
 }
 
@@ -462,13 +462,13 @@
     border-radius: 13px;
     background: rgba(124, 77, 255, .13);
     color: #b093ff;
-    font-size: 19px;
+    font-size: 1.1875rem;
 }
 
 .estatistica strong {
     display: block;
     overflow-wrap: anywhere;
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 800;
     line-height: 1.2;
 }
@@ -477,7 +477,7 @@
     display: block;
     margin-top: 8px;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.6;
 }
 
@@ -496,7 +496,7 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 14px;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .xp-cabecalho strong {
@@ -539,7 +539,7 @@
 .xp-legenda {
     margin: 13px 0 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.7;
 }
 
@@ -575,7 +575,7 @@
     border-radius: 0;
     background: transparent;
     color: #b093ff;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -625,7 +625,7 @@
     border-radius: 15px;
     background: rgba(124, 77, 255, .13);
     color: #b093ff;
-    font-size: 23px;
+    font-size: 1.4375rem;
 }
 
 .conquista.desbloqueada .conquista-icone {
@@ -658,20 +658,20 @@
     border-radius: 6px;
     background: rgba(0, 230, 118, .1);
     color: var(--accent-secondary, #58e4a0);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
 }
 
 .conquista-recompensa small {
     color: var(--text-muted, #a0a0b5);
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
 }
 
     margin-bottom: 8px;
     overflow-wrap: break-word;
     color: var(--text-primary, #ffffff);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.5;
 }
@@ -679,7 +679,7 @@
 .conquista-info p {
     margin: 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.7;
 }
 
@@ -692,13 +692,13 @@
     border-radius: 6px;
     background: rgba(0, 230, 118, .1);
     color: var(--accent-secondary, #58e4a0);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
 }
 
 .conquista-recompensa small {
     color: var(--text-muted, #a0a0b5);
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
 }
 
@@ -709,7 +709,7 @@
     gap: 6px;
     margin-top: 14px;
     color: #00e676;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
 }
 
@@ -729,14 +729,14 @@
 
 .conquistas-vazio > i {
     color: var(--brand-secondary, #b093ff);
-    font-size: 28px;
+    font-size: 1.75rem;
 }
 
 .conquistas-vazio p {
     max-width: 420px;
     margin: 0;
     color: var(--text-muted, #a0a0b5);
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.7;
 }
 
@@ -753,7 +753,7 @@
     background: rgba(124, 77, 255, .1);
     color: var(--brand-secondary, #b093ff);
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
     cursor: pointer;
     transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
@@ -775,7 +775,7 @@
     border-radius: 20px;
     background: rgba(124, 77, 255, .2);
     color: inherit;
-    font-size: 11px;
+    font-size: 0.6875rem;
 }
 
 .conquistas-toggle[aria-expanded="true"] small {
@@ -785,6 +785,14 @@
 /* telas médias */
 
 @media (max-width: 1100px) {
+    .sequencia-header h1 {
+        font-size: 1.625rem;
+    }
+
+    .sequencia-numero strong {
+        font-size: 2.875rem;
+    }
+
     .sequencia-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -827,7 +835,7 @@
     .sequencia-chama {
         width: 42px;
         height: 54px;
-        font-size: 38px;
+        font-size: 2.375rem;
     }
 
     .sequencia-mensagem {
@@ -844,12 +852,12 @@
 
     .semana-dia {
         gap: 9px;
-        font-size: 10px;
+        font-size: 0.625rem;
     }
 
     .semana-circulo {
         border-radius: 10px;
-        font-size: 13px;
+        font-size: 0.8125rem;
     }
 
     .estatisticas-grid {
@@ -861,7 +869,7 @@
     }
 
     .estatistica strong {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
 
     .conquistas-grid {

@@ -722,6 +722,7 @@ def dashboard():
             if categoria['nome'] not in nomes_existentes:
                 itens.append({
                     'categoria': categoria['nome'],
+                    'emoji': categoria.get('emoji') or '💸',
                     'cor': categoria['cor'],
                     'total': 0.0,
                 })

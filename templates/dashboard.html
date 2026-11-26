@@ -150,7 +150,7 @@
                 {% for item in receitas_categoria %}
                 <li>
                   <span class="legend-swatch" style="background: {{ item.cor }};" aria-hidden="true"></span>
-                  <span class="legend-copy"><span>{{ item.categoria }}</span><small>{{ item.percentual }}%</small></span>
+                  <span class="legend-copy"><span><span class="emoji-ios" aria-hidden="true">{{ item.emoji or '💸' }}</span> {{ item.categoria }}</span><small>{{ item.percentual }}%</small></span>
                   <strong>R$ {{ item.total|moeda_br }}</strong>
                 </li>
                 {% endfor %}
@@ -197,7 +197,7 @@
                 {% for item in despesas_categoria %}
                 <li>
                   <span class="legend-swatch" style="background: {{ item.cor }};" aria-hidden="true"></span>
-                  <span class="legend-copy"><span>{{ item.categoria }}</span><small>{{ item.percentual }}%</small></span>
+                  <span class="legend-copy"><span><span class="emoji-ios" aria-hidden="true">{{ item.emoji or '💸' }}</span> {{ item.categoria }}</span><small>{{ item.percentual }}%</small></span>
                   <strong>R$ {{ item.total|moeda_br }}</strong>
                 </li>
                 {% endfor %}
@@ -274,7 +274,7 @@
           </div>
           <div class="tx-details">
             <div class="tx-title">{{ transacao.descricao or 'Movimentação sem descrição' }}</div>
-            <div class="tx-meta">{{ transacao.data_transacao }} <span aria-hidden="true">·</span> {{ transacao.categoria }}</div>
+            <div class="tx-meta">{{ transacao.data_transacao }} <span aria-hidden="true">·</span> <span class="emoji-ios" aria-hidden="true">{{ transacao.emoji or '💸' }}</span> {{ transacao.categoria }}</div>
           </div>
         </div>
         <div class="tx-amount {{ 'tx-income' if transacao.tipo == 'receita' else 'tx-expense' }}">
@@ -300,8 +300,10 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{{ url_for('static', filename='js/emoji-ios.js') }}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    carregarEmojisIOS('.emoji-ios');
     const carousel = document.getElementById('categoryCarousel');
     const tabs = document.querySelectorAll('.category-carousel-tab');
     let inicioArraste = null;

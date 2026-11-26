@@ -227,6 +227,21 @@
     white-space: nowrap;
 }
 
+.info .emoji-ios {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.info .emoji-ios img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+
 .amount {
     flex: 0 0 auto;
     color: var(--extrato-red);
