@@ -1,21 +1,21 @@
 
 USE duckfy;
 
--- Senha dos três usuários: DemoDuckfy2026!
+-- Senha das três contas demonstrativas: 12345 (hash bcrypt)
 -- Execute migrate/estrutura_banco.sql antes deste arquivo e rode este seed uma única vez.
 -- Os e-mails demo não podem já existir na tabela usuarios.
 INSERT INTO usuarios
 	(nome, email, senha_hash, dias_ofensiva, pontos_xp, data_criacao, foto_perfil)
 VALUES
-	('Alex', 'novato@duckfy.demo',
-	 '$2b$12$A5r7UYuXpUDDeL3EiSM2G.nzAOROBFXNKLEc.4NqAen7YB665ysri', 0, 0, NOW(),
-	 'https://placehold.co/400x400?text=Alex'),
+	('Novato', 'novato@duckfy.demo',
+	 '$2y$12$M7vKOgjxm3aH/56NmFv0F.1Rs9vXAZ3HE8C71fG/FvQg.cbfG8MtC', 0, 0, NOW(),
+	 'https://placehold.co/400x400?text=Novato'),
 	('Ivo', 'mensal@duckfy.demo',
-	 '$2b$12$A5r7UYuXpUDDeL3EiSM2G.nzAOROBFXNKLEc.4NqAen7YB665ysri', 30, 350,
+	 '$2y$12$M7vKOgjxm3aH/56NmFv0F.1Rs9vXAZ3HE8C71fG/FvQg.cbfG8MtC', 30, 350,
 	 DATE_SUB(NOW(), INTERVAL 29 DAY), 'https://placehold.co/400x400?text=Ivo'),
-	('Barbosa', 'seis.meses@duckfy.demo',
-	 '$2b$12$A5r7UYuXpUDDeL3EiSM2G.nzAOROBFXNKLEc.4NqAen7YB665ysri', 180, 5200,
-	 DATE_SUB(NOW(), INTERVAL 179 DAY), 'https://placehold.co/400x400?text=Barbosa');
+	('Alex', 'seis.meses@duckfy.demo',
+	 '$2y$12$M7vKOgjxm3aH/56NmFv0F.1Rs9vXAZ3HE8C71fG/FvQg.cbfG8MtC', 180, 5200,
+	 DATE_SUB(NOW(), INTERVAL 179 DAY), 'https://placehold.co/400x400?text=Alex');
 
 SET @id_novato = (SELECT id_usuario FROM usuarios WHERE email = 'novato@duckfy.demo');
 SET @id_semanal = (SELECT id_usuario FROM usuarios WHERE email = 'mensal@duckfy.demo');
@@ -193,7 +193,7 @@ SET @categoria_investidora_casa = (
 );
 
 INSERT INTO reserva_emergencia (id_usuario, valor_atual, meta_valor)
-VALUES (@id_investidora, 12000.00, 60000.00);
+VALUES (@id_investidora, 12000.00, 24000.00);
 SET @reserva_investidora = LAST_INSERT_ID();
 
 INSERT INTO reserva_contas (id_reserva, id_conta, valor_alocado)
@@ -206,27 +206,27 @@ INSERT INTO transacoes
 	(id_usuario, id_conta, id_categoria, descricao, valor, tipo, data_transacao, id_reserva)
 VALUES
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_salario,
-	 'Salário mensal', 8500.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL 25 DAY), NULL),
+	 'Salário mensal', 8500.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE()) - 1 DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_freelance,
-	 'Projeto freelance', 1800.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL 18 DAY), NULL),
+	 'Projeto freelance', 1800.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL LEAST(5, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_moradia,
-	 'Aluguel', 2200.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 16 DAY), NULL),
+	 'Aluguel', 2200.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(1, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_alimentacao,
-	 'Mercado e refeições', 740.50, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 12 DAY), NULL),
+	 'Mercado e refeições', 740.50, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(2, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_transporte,
-	 'Transporte mensal', 280.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 10 DAY), NULL),
+	 'Transporte mensal', 280.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(3, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_lazer,
-	 'Passeio de fim de semana', 195.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 8 DAY), NULL),
+	 'Passeio de fim de semana', 195.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(4, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_saude,
-	 'Consulta médica', 230.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 6 DAY), NULL),
+	 'Consulta médica', 230.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(5, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_educacao,
-	 'Curso de investimentos', 390.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 4 DAY), NULL),
+	 'Curso de investimentos', 390.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(6, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_investimentos,
-	 'Aporte mensal na corretora', 1500.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 3 DAY), NULL),
+	 'Aporte mensal na corretora', 1500.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(7, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_corretora, @categoria_investidora_investimentos,
-	 'Rendimento de investimentos', 185.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL 2 DAY), NULL),
+	 'Rendimento de investimentos', 185.00, 'Receita', DATE_SUB(CURDATE(), INTERVAL LEAST(8, DAYOFMONTH(CURDATE()) - 1) DAY), NULL),
 	(@id_investidora, @conta_investidora_nubank, @categoria_investidora_casa,
-	 'Manutenção doméstica', 160.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL 1 DAY), NULL);
+	 'Manutenção doméstica', 160.00, 'Despesa', DATE_SUB(CURDATE(), INTERVAL LEAST(9, DAYOFMONTH(CURDATE()) - 1) DAY), NULL);
 
 -- Garante os badges usados pelo exemplo sem duplicar os que já existem.
 INSERT INTO conquistas_badges (nome, descricao, icone)
@@ -279,7 +279,7 @@ WHERE badge.nome IN (
 	'Mês Consistente', '100 XP', '500 XP', 'Reserva de R$ 1.000',
 	'Três Dias em Movimento', 'Duas Semanas Firmes', 'Lenda da Consistência',
 	'Categorias para Tudo', '1.000 XP', '2.500 XP', 'Reserva de R$ 500',
-	'Reserva de R$ 5.000', 'Reserva de R$ 10.000'
+	'Reserva de R$ 5.000', 'Reserva de R$ 10.000', 'Um Quarto do Caminho', 'Metade da Meta'
 );
 
 -- Reexecutável: alinha os históricos das reservas dos usuários demonstrativos.
@@ -339,7 +339,7 @@ SET valor_atual = 300.00
 WHERE id_reserva = @reserva_ivo_demo;
 
 UPDATE reserva_emergencia
-SET valor_atual = 12000.00
+SET valor_atual = 12000.00, meta_valor = 24000.00
 WHERE id_reserva = @reserva_barbosa_demo;
 
 INSERT INTO reserva_contas (id_reserva, id_conta, valor_alocado)
